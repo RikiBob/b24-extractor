@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_PATH="$(readlink -f "${BASH_SOURCE[0]}")"
+BIN_DIR="$(dirname "$SCRIPT_PATH")"
+ROOT_DIR="$(dirname "$BIN_DIR")"
+
+if [[ -x "/usr/bin/node" ]]; then
+  NODE_BIN="/usr/bin/node"
+elif command -v node >/dev/null 2>&1; then
+  NODE_BIN="$(command -v node)"
+else
+  echo "Error: Node.js executable not found." >&2
+  exit 1
+fi
+
+NODE_MAJOR="$("$NODE_BIN" -e "console.log(process.versions.node.split('.')[0])")"
+if [[ "$NODE_MAJOR" -lt 23 ]]; then
+  echo "Error: Node.js v23+ is required for native TypeScript execution (found v$NODE_MAJOR)." >&2
+  exit 1
+fi
+
+exec "$NODE_BIN" "$ROOT_DIR/src/index.ts" "$@"

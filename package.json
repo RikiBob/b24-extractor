@@ -1,0 +1,17 @@
+{
+  "name": "b24-extractor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only Bitrix24 task hierarchy, chat, attachment, and delta extractor CLI",
+  "author": "Riky",
+  "bin": {
+    "b24-extract": "./bin/b24-extract"
+  },
+  "scripts": {
+    "test": "/usr/bin/node --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12"
+  }
+}
